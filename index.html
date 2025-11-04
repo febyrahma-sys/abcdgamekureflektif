@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quest: Jelajahi Jalan Hidupmu</title>
+    <!-- Google Fonts CDN untuk Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #7dd3fc 0%, #ffd6a5 50%, #ffb4c6 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ===== PARTIKEL BACKGROUND ===== */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .particle:nth-child(odd) {
+            background-color: rgba(102, 255, 204, 0.4);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) translateX(100px) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* ===== LAYOUT UTAMA ===== */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        #progress-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #888;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            color: #333;
+        }
+
+        .progress-step.completed {
+            color: #66ffcc;
+        }
+
+        .step-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active .step-indicator {
+            background-color: #ffd6a5;
+        }
+
+        .progress-step.completed .step-indicator {
+            background-color: #66ffcc;
+        }
+
+        /* ===== TOMBOL ===== */
+        .btn {
+            background-color: #ffd6a5;
+            color: #333;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 8px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background-color: #7dd3fc;
+        }
+
+        .btn-secondary {
+            background-color: #ffb4c6;
+        }
+
+        .btn-success {
+            background-color: #66ffcc;
+        }
+
+        /* ===== INTRO SCREEN ===== */
+        #intro-screen {
+            background: linear-gradient(135deg, #7dd3fc 0%, #ffd6a5 100%);
+        }
+
+        .game-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #555;
+            max-width: 600px;
+        }
+
+        .npc-character {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            background-color: #ffb4c6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            animation: bounce 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* ===== KARAKTER PION ===== */
+        #character-container {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            margin: 20px 0;
+        }
+
+        #character {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #7dd3fc;
+            border-radius: 50% 50% 40% 40%;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: left 0.5s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        #character-track {
+            position: absolute;
+            bottom: 10px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+        }
+
+        /* ===== LEVEL 1 - KENALI DIRIMU ===== */
+        .level-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .level-description {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            color: #555;
+            max-width: 600px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* ===== LEVEL 2 - TEMUKAN NILAI HIDUPMU ===== */
+        .tree-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 30px auto;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 200px;
+            background-color: #8B4513;
+            border-radius: 10px;
+        }
+
+        .tree-top {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background-color: #2E8B57;
+            border-radius: 100px 100px 50px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .leaf {
+            width: 60px;
+            height: 60px;
+            background-color: #66ffcc;
+            border-radius: 50% 0 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-align: center;
+            padding: 5px;
+            transform: rotate(45deg);
+        }
+
+        .leaf:hover {
+            transform: rotate(45deg) scale(1.1);
+            background-color: #7dd3fc;
+        }
+
+        .leaf.selected {
+            background-color: #ffb4c6;
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        /* ===== LEVEL 3 - JALAN MENUJU TUJUAN ===== */
+        .paths-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .path {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .path:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .path-icon {
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffd6a5;
+            border-radius: 50%;
+        }
+
+        .path-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .path-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .path-description {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* ===== POPUP & MODAL ===== */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .popup.active .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .popup-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .popup-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* ===== HASIL AKHIR ===== */
+        .result-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #333;
+            text-align: center;
+        }
+
+        .result-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #7dd3fc;
+            text-align: center;
+        }
+
+        .result-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .result-professions {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .result-professions li {
+            margin-bottom: 8px;
+        }
+
+        .result-quote {
+            font-style: italic;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: rgba(125, 211, 252, 0.1);
+            border-left: 4px solid #7dd3fc;
+            border-radius: 4px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        /* ===== AUDIO CONTROL ===== */
+        #audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            font-size: 20px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tree-container {
+                width: 250px;
+                height: 350px;
+            }
+            
+            .leaf {
+                width: 50px;
+                height: 50px;
+                font-size: 10px;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-title {
+                font-size: 1.8rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tree-container {
+                width: 200px;
+                height: 300px;
+            }
+            
+            .leaf {
+                width: 40px;
+                height: 40px;
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== PARTIKEL BACKGROUND ===== -->
+    <div id="particles-container"></div>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <div id="progress-container">
+        <div class="progress-step" id="step1">
+            <span class="step-indicator"></span>
+            <span>Level 1</span>
+        </div>
+        <div class="progress-step" id="step2">
+            <span class="step-indicator"></span>
+            <span>Level 2</span>
+        </div>
+        <div class="progress-step" id="step3">
+            <span class="step-indicator"></span>
+            <span>Level 3</span>
+        </div>
+    </div>
+
+    <!-- ===== AUDIO CONTROL ===== -->
+    <div id="audio-control">🔊</div>
+
+    <!-- ===== INTRO SCREEN ===== -->
+    <div class="screen active" id="intro-screen">
+        <h1 class="game-title">Career Quest: Jelajahi Jalan Hidupmu</h1>
+        <p class="game-subtitle">Tersesat di Hutan Pilihan Hidup? Temukan jalan keluarmu melalui refleksi diri!</p>
+        
+        <div class="npc-character">🎓</div>
+        
+        <button class="btn btn-primary" id="start-btn">Mulai Petualangan</button>
+    </div>
+
+    <!-- ===== LEVEL 1 - KENALI DIRIMU ===== -->
+    <div class="screen" id="level1-screen">
+        <h2 class="level-title">Level 1: Kenali Dirimu</h2>
+        <p class="level-description">Aktivitas apa yang paling membuatmu lupa waktu? Pilih 3 kegiatan favoritmu.</p>
+        
+        <div id="character-container">
+            <div id="character-track"></div>
+            <div id="character">🚶</div>
+        </div>
+        
+        <div class="cards-container">
+            <div class="card" data-activity="belajar">
+                <div class="card-icon">📚</div>
+                <div class="card-title">Belajar & Riset</div>
+            </div>
+            <div class="card" data-activity="ngobrol">
+                <div class="card-icon">💬</div>
+                <div class="card-title">Ngobrol & Diskusi</div>
+            </div>
+            <div class="card" data-activity="gambar">
+                <div class="card-icon">🎨</div>
+                <div class="card-title">Menggambar & Melukis</div>
+            </div>
+            <div class="card" data-activity="coding">
+                <div class="card-icon">💻</div>
+                <div class="card-title">Programming & Coding</div>
+            </div>
+            <div class="card" data-activity="memasak">
+                <div class="card-icon">🍳</div>
+                <div class="card-title">Memasak & Kreasi Kuliner</div>
+            </div>
+            <div class="card" data-activity="game">
+                <div class="card-icon">🎮</div>
+                <div class="card-title">Main Game & Strategi</div>
+            </div>
+        </div>
+        
+        <div id="level1-progress">
+            <p>Pilihan: <span id="selected-count">0</span>/3</p>
+        </div>
+        
+        <button class="btn btn-primary" id="level1-next" disabled>Lanjut ke Level 2</button>
+    </div>
+
+    <!-- ===== LEVEL 2 - TEMUKAN NILAI HIDUPMU ===== -->
+    <div class="screen" id="level2-screen">
+        <h2 class="level-title">Level 2: Temukan Nilai Hidupmu</h2>
+        <p class="level-description">Pilih satu nilai yang paling penting bagimu dalam menjalani kehidupan.</p>
+        
+        <div class="tree-container">
+            <div class="tree-trunk"></div>
+            <div class="tree-top">
+                <div class="leaf" data-value="integritas">Integritas</div>
+                <div class="leaf" data-value="kemandirian">Kemandirian</div>
+                <div class="leaf" data-value="kreativitas">Kreativitas</div>
+                <div class="leaf" data-value="kebermanfaatan">Kebermanfaatan</div>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" id="level2-next" disabled>Lanjut ke Level 3</button>
+    </div>
+
+    <!-- ===== LEVEL 3 - JALAN MENUJU TUJUAN ===== -->
+    <div class="screen" id="level3-screen">
+        <h2 class="level-title">Level 3: Jalan Menuju Tujuan</h2>
+        <p class="level-description">Pilih jalan mana yang paling menggambarkan visi hidupmu.</p>
+        
+        <div class="paths-container">
+            <div class="path" data-path="berbatu">
+                <div class="path-icon">⛰️</div>
+                <div class="path-content">
+                    <div class="path-title">Jalan Berbatu</div>
+                    <div class="path-description">Penuh tantangan tetapi membawa pada pencapaian yang berarti</div>
+                </div>
+            </div>
+            <div class="path" data-path="terang">
+                <div class="path-icon">🌅</div>
+                <div class="path-content">
+                    <div class="path-title">Jalan Terang</div>
+                    <div class="path-description">Stabilitas dan kejelasan arah untuk masa depan yang terjamin</div>
+                </div>
+            </div>
+            <div class="path" data-path="bercabang">
+                <div class="path-icon">🛤️</div>
+                <div class="path-content">
+                    <div class="path-title">Jalan Bercabang</div>
+                    <div class="path-description">Banyak pilihan dan fleksibilitas untuk mengeksplorasi passion</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" id="level3-next" disabled>Lihat Hasil Refleksi</button>
+    </div>
+
+    <!-- ===== HASIL AKHIR ===== -->
+    <div class="screen" id="result-screen">
+        <h2 class="level-title">Hasil Refleksi Kariermu</h2>
+        
+        <div class="result-card">
+            <h3 class="result-title" id="result-type">Pencari Makna</h3>
+            <h4 class="result-subtitle" id="result-category">Social/Artistic</h4>
+            
+            <p class="result-description" id="result-description">
+                Berdasarkan pilihanmu, kamu adalah individu yang peduli dengan orang lain dan memiliki jiwa kreatif yang tinggi. 
+                Kamu menikmati proses berkolaborasi dan menciptakan sesuatu yang bermakna bagi masyarakat.
+            </p>
+            
+            <p class="result-description">
+                Kamu berkembang dalam lingkungan yang mendukung ekspresi diri dan memberikan ruang untuk berinteraksi dengan orang lain. 
+                Keseimbangan antara kebebasan kreatif dan kontribusi sosial adalah kunci kebahagiaan profesionalmu.
+            </p>
+            
+            <h4>Contoh Profesi yang Cocok:</h4>
+            <ul class="result-professions" id="result-professions">
+                <li>Konselor atau Psikolog</li>
+                <li>Guru atau Dosen</li>
+                <li>Desainer Grafis atau Art Director</li>
+            </ul>
+            
+            <h4>Langkah Awal Praktis:</h4>
+            <p class="result-description" id="result-steps">
+                1. Ikuti workshop atau kelas yang mengasah kemampuan interpersonal dan kreativitas<br>
+                2. Cari mentor di bidang yang kamu minati untuk mendapatkan panduan praktis
+            </p>
+            
+            <div class="result-quote" id="result-quote">
+                "Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain." - HR. Ahmad
+            </div>
+        </div>
+        
+        <div class="result-actions">
+            <button class="btn btn-primary" id="download-btn">Download Hasil (.txt)</button>
+            <button class="btn btn-secondary" id="share-btn">Bagikan Hasil</button>
+            <button class="btn btn-success" id="restart-btn">Main Lagi</button>
+        </div>
+    </div>
+
+    <!-- ===== POPUP REFLEKSI ===== -->
+    <div class="popup" id="reflection-popup">
+        <div class="popup-content">
+            <h3 class="popup-title" id="popup-title">Refleksi Aktivitas</h3>
+            <p class="popup-text" id="popup-text">
+                Apakah aktivitas ini benar-benar menggambarkan minat dan passion-mu?
+            </p>
+            <div class="popup-actions">
+                <button class="btn btn-secondary" id="popup-no">Tidak</button>
+                <button class="btn btn-primary" id="popup-yes">Setuju</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ELEMEN AUDIO ===== -->
+    <audio id="bgm" loop preload="auto">
+        <!-- Ganti src dengan path file audio BGM yang sesuai -->
+        <source src="bg-music.mp3" type="audio/mpeg">
+        <!-- Fallback jika browser tidak mendukung audio tag -->
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <audio id="sfx-click" preload="auto">
+        <!-- Ganti src dengan path file audio klik yang sesuai -->
+        <source src="sfx-click.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="sfx-levelup" preload="auto">
+        <!-- Ganti src dengan path file audio level-up yang sesuai -->
+        <source src="sfx-levelup.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ===== VARIABEL GLOBAL & STATE =====
+        const gameState = {
+            currentScreen: 'intro',
+            playerAnswers: {
+                level1: [],
+                level2: null,
+                level3: null
+            },
+            audioEnabled: false
+        };
+
+        // ===== INISIALISASI ELEMEN DOM =====
+        const screens = {
+            intro: document.getElementById('intro-screen'),
+            level1: document.getElementById('level1-screen'),
+            level2: document.getElementById('level2-screen'),
+            level3: document.getElementById('level3-screen'),
+            result: document.getElementById('result-screen')
+        };
+
+        const progressSteps = {
+            step1: document.getElementById('step1'),
+            step2: document.getElementById('step2'),
+            step3: document.getElementById('step3')
+        };
+
+        const audioElements = {
+            bgm: document.getElementById('bgm'),
+            click: document.getElementById('sfx-click'),
+            levelup: document.getElementById('sfx-levelup')
+        };
+
+        const audioControl = document.getElementById('audio-control');
+        const character = document.getElementById('character');
+        const reflectionPopup = document.getElementById('reflection-popup');
+        const popupTitle = document.getElementById('popup-title');
+        const popupText = document.getElementById('popup-text');
+
+        // ===== FUNGSI UTILITAS =====
+        
+        // Fungsi untuk memainkan sound effect
+        function playSound(sound) {
+            if (gameState.audioEnabled && audioElements[sound]) {
+                audioElements[sound].currentTime = 0;
+                audioElements[sound].play().catch(e => console.log('Audio play failed:', e));
+            }
+        }
+
+        // Fungsi untuk beralih antar layar
+        function switchScreen(toScreen) {
+            // Sembunyikan layar aktif
+            if (screens[gameState.currentScreen]) {
+                screens[gameState.currentScreen].classList.remove('active');
+                screens[gameState.currentScreen].classList.add('hidden');
+            }
+            
+            // Tampilkan layar baru
+            if (screens[toScreen]) {
+                screens[toScreen].classList.remove('hidden');
+                screens[toScreen].classList.add('active');
+                gameState.currentScreen = toScreen;
+            }
+            
+            // Update progress bar
+            updateProgressBar(toScreen);
+        }
+
+        // Fungsi untuk memperbarui progress bar
+        function updateProgressBar(screen) {
+            // Reset semua step
+            Object.values(progressSteps).forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // Set step aktif dan selesai berdasarkan layar
+            switch(screen) {
+                case 'intro':
+                    progressSteps.step1.classList.add('active');
+                    break;
+                case 'level1':
+                    progressSteps.step1.classList.add('active');
+                    break;
+                case 'level2':
+                    progressSteps.step1.classList.add('completed');
+                    progressSteps.step2.classList.add('active');
+                    break;
+                case 'level3':
+                    progressSteps.step1.classList.add('completed');
+                    progressSteps.step2.classList.add('completed');
+                    progressSteps.step3.classList.add('active');
+                    break;
+                case 'result':
+                    progressSteps.step1.classList.add('completed');
+                    progressSteps.step2.classList.add('completed');
+                    progressSteps.step3.classList.add('completed');
+                    break;
+            }
+        }
+
+        // Fungsi untuk membuat partikel background
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Ukuran acak
+                const size = Math.random() * 20 + 10;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posisi acak
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Animasi dengan durasi acak
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Delay acak
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Fungsi untuk memindahkan karakter
+        function moveCharacter(position) {
+            // Hitung posisi berdasarkan persentase (0-100%)
+            const track = document.getElementById('character-track');
+            const trackWidth = track.offsetWidth;
+            const characterWidth = character.offsetWidth;
+            
+            // Hitung posisi kiri dalam piksel
+            const leftPosition = (position / 100) * trackWidth - (characterWidth / 2);
+            
+            // Terapkan posisi dengan animasi
+            character.style.left = `${leftPosition}px`;
+        }
+
+        // Fungsi untuk menampilkan popup refleksi
+        function showReflectionPopup(activity, title, text) {
+            popupTitle.textContent = title;
+            popupText.textContent = text;
+            
+            // Simpan aktivitas yang sedang direfleksikan
+            reflectionPopup.dataset.activity = activity;
+            
+            // Tampilkan popup
+            reflectionPopup.classList.add('active');
+        }
+
+        // Fungsi untuk menghitung hasil karier
+        function calculateCareerResult() {
+            const answers = gameState.playerAnswers;
+            
+            // Sistem scoring sederhana berdasarkan model RIASEC
+            const scores = {
+                social: 0,
+                artistic: 0,
+                investigative: 0,
+                enterprising: 0,
+                conventional: 0,
+                realistic: 0
+            };
+            
+            // Hitung skor berdasarkan aktivitas yang dipilih (Level 1)
+            answers.level1.forEach(activity => {
+                switch(activity) {
+                    case 'belajar':
+                        scores.investigative += 2;
+                        break;
+                    case 'ngobrol':
+                        scores.social += 2;
+                        break;
+                    case 'gambar':
+                        scores.artistic += 2;
+                        break;
+                    case 'coding':
+                        scores.investigative += 1;
+                        scores.realistic += 1;
+                        break;
+                    case 'memasak':
+                        scores.artistic += 1;
+                        scores.realistic += 1;
+                        break;
+                    case 'game':
+                        scores.investigative += 1;
+                        scores.artistic += 1;
+                        break;
+                }
+            });
+            
+            // Hitung skor berdasarkan nilai (Level 2)
+            switch(answers.level2) {
+                case 'integritas':
+                    scores.conventional += 2;
+                    break;
+                case 'kemandirian':
+                    scores.enterprising += 2;
+                    break;
+                case 'kreativitas':
+                    scores.artistic += 2;
+                    break;
+                case 'kebermanfaatan':
+                    scores.social += 2;
+                    break;
+            }
+            
+            // Hitung skor berdasarkan jalan (Level 3)
+            switch(answers.level3) {
+                case 'berbatu':
+                    scores.realistic += 2;
+                    break;
+                case 'terang':
+                    scores.conventional += 2;
+                    break;
+                case 'bercabang':
+                    scores.artistic += 1;
+                    scores.enterprising += 1;
+                    break;
+            }
+            
+            // Temukan 2 kategori dengan skor tertinggi
+            const sortedCategories = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 2)
+                .map(item => item[0]);
+            
+            // Tentukan tipe karier berdasarkan kombinasi kategori
+            return determineCareerType(sortedCategories);
+        }
+
+        // Fungsi untuk menentukan tipe karier berdasarkan kategori
+        function determineCareerType(categories) {
+            const [primary, secondary] = categories;
+            
+            // Mapping kombinasi kategori ke tipe karier
+            const typeMap = {
+                'social,artistic': {
+                    type: 'Pencari Makna',
+                    category: 'Social/Artistic',
+                    description: 'Berdasarkan pilihanmu, kamu adalah individu yang peduli dengan orang lain dan memiliki jiwa kreatif yang tinggi. Kamu menikmati proses berkolaborasi dan menciptakan sesuatu yang bermakna bagi masyarakat.',
+                    professions: ['Konselor atau Psikolog', 'Guru atau Dosen', 'Desainer Grafis atau Art Director'],
+                    steps: '1. Ikuti workshop atau kelas yang mengasah kemampuan interpersonal dan kreativitas<br>2. Cari mentor di bidang yang kamu minati untuk mendapatkan panduan praktis',
+                    quote: '"Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain." - HR. Ahmad'
+                },
+                'investigative,realistic': {
+                    type: 'Pemecah Masalah',
+                    category: 'Investigative/Realistic',
+                    description: 'Kamu memiliki kemampuan analitis yang kuat dan senang menyelesaikan masalah kompleks. Pendekatan metodismu membuat kamu unggul dalam situasi yang membutuhkan pemikiran kritis dan solusi praktis.',
+                    professions: ['Insinyur atau Teknisi', 'Analis Data atau Peneliti', 'Ahli Teknologi Informasi'],
+                    steps: '1. Kembangkan keterampilan teknis melalui kursus atau sertifikasi<br>2. Bergabung dengan proyek yang menantang kemampuan problem-solving-mu',
+                    quote: '"Sesungguhnya Allah menyukai orang yang apabila mengerjakan sesuatu, dia melakukannya dengan tekun dan profesional." - HR. Baihaqi'
+                },
+                'artistic,enterprising': {
+                    type: 'Visioner Kreatif',
+                    category: 'Artistic/Enterprising',
+                    description: 'Kombinasi antara kreativitas dan jiwa wirausaha membuatmu mampu melihat peluang di mana orang lain tidak melihatnya. Kamu senang menciptakan sesuatu yang baru dan memiliki dampak.',
+                    professions: ['Entrepreneur atau Startup Founder', 'Content Creator atau Influencer', 'Marketing Creative Director'],
+                    steps: '1. Mulai dengan proyek kreatif kecil yang bisa dikembangkan<br>2. Bangun jaringan dengan profesional di industri kreatif',
+                    quote: '"Sesungguhnya bersama kesulitan ada kemudahan." - QS. Al-Insyirah: 6'
+                },
+                'conventional,social': {
+                    type: 'Pembangun Harmoni',
+                    category: 'Conventional/Social',
+                    description: 'Kamu menghargai struktur dan stabilitas, tetapi juga memiliki kepedulian tinggi terhadap orang lain. Kamu berkembang dalam lingkungan yang terorganisir namun tetap manusiawi.',
+                    professions: ['HR Specialist atau Recruiter', 'Administrator atau Koordinator', 'Konsultan SDM'],
+                    steps: '1. Tingkatkan keterampilan organisasi dan manajemen waktu<br>2. Ikuti pelatihan komunikasi interpersonal',
+                    quote: '"Sebaik-baik pekerjaan adalah pekerjaan seseorang dengan tangannya (yang halal) dan setiap jual beli yang mabrur." - HR. Ahmad'
+                },
+                'realistic,investigative': {
+                    type: 'Inovator Teknis',
+                    category: 'Realistic/Investigative',
+                    description: 'Kamu senang bekerja dengan tangan dan pikiran secara bersamaan. Kombinasi keterampilan praktis dan kemampuan analitis membuatmu mampu menciptakan solusi inovatif.',
+                    professions: ['Arsitek atau Desainer Produk', 'Ahli Robotika atau AI', 'Teknisi Medis atau Engineer'],
+                    steps: '1. Pelajari alat dan teknologi terbaru di bidang minatmu<br>2. Ikuti kompetisi atau hackathon untuk mengasah keterampilan',
+                    quote: '"Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu pengetahuan beberapa derajat." - QS. Al-Mujadalah: 11'
+                },
+                'enterprising,conventional': {
+                    type: 'Strategist Terorganisir',
+                    category: 'Enterprising/Conventional',
+                    description: 'Kamu memiliki kemampuan merencanakan dan mengorganisir dengan visi yang jelas. Kombinasi antara jiwa kepemimpinan dan perhatian terhadap detail adalah kekuatanmu.',
+                    professions: ['Manajer Proyek atau Operasional', 'Business Analyst', 'Financial Planner'],
+                    steps: '1. Kembangkan keterampilan kepemimpinan dan manajemen<br>2. Pelajari tools untuk meningkatkan produktivitas dan efisiensi',
+                    quote: '"Sesungguhnya Allah mencintai seseorang yang apabila mengerjakan sesuatu, dia melakukannya dengan itqan (profesional/sungguh-sungguh)." - HR. Thabrani'
+                }
+            };
+            
+            const key = `${primary},${secondary}`;
+            const reverseKey = `${secondary},${primary}`;
+            
+            // Cek kombinasi langsung atau terbalik
+            if (typeMap[key]) {
+                return typeMap[key];
+            } else if (typeMap[reverseKey]) {
+                return typeMap[reverseKey];
+            } else {
+                // Fallback default
+                return {
+                    type: 'Pencari Jati Diri',
+                    category: 'Generalist',
+                    description: 'Berdasarkan pilihanmu, kamu memiliki minat yang beragam dan masih dalam proses penemuan diri. Ini adalah kesempatan bagus untuk mengeksplorasi berbagai bidang sebelum memutuskan fokus.',
+                    professions: ['Project Coordinator', 'Content Creator', 'Community Manager'],
+                    steps: '1. Coba berbagai pengalaman melalui magang atau volunteering<br>2. Ikuti tes minat bakat untuk mendapatkan insight lebih dalam',
+                    quote: '"Dan carilah (pahala) negeri akhirat dengan apa yang telah dianugerahkan Allah kepadamu, tapi janganlah kamu lupakan bagianmu di dunia." - QS. Al-Qasas: 77'
+                };
+            }
+        }
+
+        // Fungsi untuk menampilkan hasil karier
+        function displayCareerResult() {
+            const result = calculateCareerResult();
+            
+            document.getElementById('result-type').textContent = result.type;
+            document.getElementById('result-category').textContent = result.category;
+            document.getElementById('result-description').innerHTML = result.description;
+            
+            const professionsList = document.getElementById('result-professions');
+            professionsList.innerHTML = '';
+            result.professions.forEach(profession => {
+                const li = document.createElement('li');
+                li.textContent = profession;
+                professionsList.appendChild(li);
+            });
+            
+            document.getElementById('result-steps').innerHTML = result.steps;
+            document.getElementById('result-quote').textContent = result.quote;
+        }
+
+        // Fungsi untuk mendownload hasil sebagai file teks
+        function downloadResult() {
+            const result = calculateCareerResult();
+            const content = `
+CAREER QUEST: JELAJAHI JALAN HIDUPMU
+=====================================
+
+HASIL REFLEKSI KARIER
+
+Tipe Karier: ${result.type}
+Kategori: ${result.category}
+
+Deskripsi:
+${result.description}
+
+Profesi yang Cocok:
+${result.professions.map(p => `- ${p}`).join('\n')}
+
+Langkah Awal Praktis:
+${result.steps.replace(/<br>/g, '\n')}
+
+Kutipan Inspirasi:
+${result.quote}
+
+Selamat melanjutkan perjalanan kariermu!
+            `.trim();
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'hasil-refleksi-karier.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Fungsi untuk membagikan hasil
+        function shareResult() {
+            const result = calculateCareerResult();
+            const content = `Hai! Saya baru saja menyelesaikan Career Quest dan mendapatkan hasil:\n\nTipe Karier: ${result.type}\nKategori: ${result.category}\n\n${result.description}\n\nCoba ikuti juga di: [URL_WEBSITE]`;
+            
+            // Coba menggunakan Web Share API jika tersedia
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Hasil Career Quest',
+                    text: content
+                }).catch(err => {
+                    console.log('Error sharing:', err);
+                    fallbackShare(content);
+                });
+            } else {
+                fallbackShare(content);
+            }
+        }
+
+        // Fallback untuk share jika Web Share API tidak tersedia
+        function fallbackShare(content) {
+            // Salin ke clipboard
+            navigator.clipboard.writeText(content).then(() => {
+                alert('Hasil telah disalin ke clipboard!');
+            }).catch(err => {
+                console.log('Error copying to clipboard:', err);
+                alert('Silakan salin teks berikut:\n\n' + content);
+            });
+        }
+
+        // ===== EVENT LISTENERS =====
+        
+        // Tombol mulai petualangan
+        document.getElementById('start-btn').addEventListener('click', function() {
+            playSound('click');
+            
+            // Aktifkan audio setelah interaksi pengguna pertama
+            if (!gameState.audioEnabled) {
+                gameState.audioEnabled = true;
+                audioControl.style.display = 'flex';
+                
+                // Coba mainkan BGM
+                audioElements.bgm.play().catch(e => {
+                    console.log('BGM autoplay blocked:', e);
+                    // Tampilkan notifikasi bahwa audio dimatikan
+                    const notification = document.createElement('div');
+                    notification.textContent = 'Sound mati — klik speaker untuk mengaktifkan';
+                    notification.style.cssText = 'position:fixed; top:70px; right:20px; background:rgba(255,255,255,0.9); padding:10px; border-radius:5px; font-size:12px; z-index:1000;';
+                    document.body.appendChild(notification);
+                    setTimeout(() => notification.remove(), 3000);
+                });
+            }
+            
+            // Pindah ke level 1
+            switchScreen('level1');
+        });
+
+        // Kontrol audio
+        audioControl.addEventListener('click', function() {
+            if (audioElements.bgm.paused) {
+                audioElements.bgm.play();
+                audioControl.textContent = '🔊';
+            } else {
+                audioElements.bgm.pause();
+                audioControl.textContent = '🔇';
+            }
+            playSound('click');
+        });
+
+        // Kartu aktivitas di Level 1
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                if (gameState.playerAnswers.level1.length >= 3) return;
+                
+                const activity = this.dataset.activity;
+                const activityTitles = {
+                    belajar: 'Belajar & Riset',
+                    ngobrol: 'Ngobrol & Diskusi',
+                    gambar: 'Menggambar & Melukis',
+                    coding: 'Programming & Coding',
+                    memasak: 'Memasak & Kreasi Kuliner',
+                    game: 'Main Game & Strategi'
+                };
+                
+                const reflectionTexts = {
+                    belajar: 'Apakah kamu benar-benar menikmati proses memahami hal baru dan mencari jawaban atas pertanyaan kompleks?',
+                    ngobrol: 'Apakah berinteraksi dengan orang lain memberimu energi dan kepuasan tersendiri?',
+                    gambar: 'Apakah mengekspresikan diri melalui seni visual membuatmu merasa hidup dan bermakna?',
+                    coding: 'Apakah menyusun kode dan memecahkan masalah teknis memberimu kepuasan intelektual?',
+                    memasak: 'Apakah proses menciptakan hidangan lezat adalah bentuk ekspresi kreatifmu?',
+                    game: 'Apakah tantangan strategis dan imersif dalam game membuatmu merasa tertantang dan terhibur?'
+                };
+                
+                showReflectionPopup(activity, activityTitles[activity], reflectionTexts[activity]);
+                playSound('click');
+            });
+        });
+
+        // Tombol di popup refleksi
+        document.getElementById('popup-yes').addEventListener('click', function() {
+            const activity = reflectionPopup.dataset.activity;
+            
+            // Tambahkan ke jawaban jika belum ada
+            if (!gameState.playerAnswers.level1.includes(activity)) {
+                gameState.playerAnswers.level1.push(activity);
+                
+                // Update UI
+                document.getElementById('selected-count').textContent = gameState.playerAnswers.level1.length;
+                
+                // Aktifkan tombol lanjut jika sudah memilih 3
+                if (gameState.playerAnswers.level1.length >= 3) {
+                    document.getElementById('level1-next').disabled = false;
+                }
+                
+                // Pindahkan karakter berdasarkan jumlah pilihan
+                const position = (gameState.playerAnswers.level1.length / 3) * 100;
+                moveCharacter(position);
+                
+                playSound('levelup');
+            }
+            
+            // Tutup popup
+            reflectionPopup.classList.remove('active');
+        });
+
+        document.getElementById('popup-no').addEventListener('click', function() {
+            // Tutup popup tanpa menambahkan aktivitas
+            reflectionPopup.classList.remove('active');
+            playSound('click');
+        });
+
+        // Tombol lanjut ke Level 2
+        document.getElementById('level1-next').addEventListener('click', function() {
+            playSound('click');
+            playSound('levelup');
+            switchScreen('level2');
+        });
+
+        // Daun nilai di Level 2
+        document.querySelectorAll('.leaf').forEach(leaf => {
+            leaf.addEventListener('click', function() {
+                // Hapus seleksi sebelumnya
+                document.querySelectorAll('.leaf').forEach(l => l.classList.remove('selected'));
+                
+                // Tandai yang dipilih
+                this.classList.add('selected');
+                
+                // Simpan jawaban
+                gameState.playerAnswers.level2 = this.dataset.value;
+                
+                // Aktifkan tombol lanjut
+                document.getElementById('level2-next').disabled = false;
+                
+                playSound('click');
+            });
+        });
+
+        // Tombol lanjut ke Level 3
+        document.getElementById('level2-next').addEventListener('click', function() {
+            playSound('click');
+            playSound('levelup');
+            switchScreen('level3');
+        });
+
+        // Jalan di Level 3
+        document.querySelectorAll('.path').forEach(path => {
+            path.addEventListener('click', function() {
+                // Simpan jawaban
+                gameState.playerAnswers.level3 = this.dataset.path;
+                
+                // Aktifkan tombol lanjut
+                document.getElementById('level3-next').disabled = false;
+                
+                playSound('click');
+            });
+        });
+
+        // Tombol lihat hasil
+        document.getElementById('level3-next').addEventListener('click', function() {
+            playSound('click');
+            playSound('levelup');
+            
+            // Tampilkan hasil
+            displayCareerResult();
+            switchScreen('result');
+            
+            // Trigger confetti effect
+            createConfetti();
+        });
+
+        // Tombol download hasil
+        document.getElementById('download-btn').addEventListener('click', function() {
+            playSound('click');
+            downloadResult();
+        });
+
+        // Tombol share hasil
+        document.getElementById('share-btn').addEventListener('click', function() {
+            playSound('click');
+            shareResult();
+        });
+
+        // Tombol main lagi
+        document.getElementById('restart-btn').addEventListener('click', function() {
+            playSound('click');
+            
+            // Reset state
+            gameState.playerAnswers = {
+                level1: [],
+                level2: null,
+                level3: null
+            };
+            
+            // Reset UI Level 1
+            document.getElementById('selected-count').textContent = '0';
+            document.getElementById('level1-next').disabled = true;
+            moveCharacter(0);
+            
+            // Reset UI Level 2
+            document.querySelectorAll('.leaf').forEach(leaf => leaf.classList.remove('selected'));
+            document.getElementById('level2-next').disabled = true;
+            
+            // Reset UI Level 3
+            document.getElementById('level3-next').disabled = true;
+            
+            // Kembali ke intro
+            switchScreen('intro');
+        });
+
+        // Kontrol keyboard untuk memindahkan karakter
+        document.addEventListener('keydown', function(e) {
+            if (gameState.currentScreen !== 'level1') return;
+            
+            const currentPosition = parseInt(character.style.left) || 0;
+            const track = document.getElementById('character-track');
+            const trackWidth = track.offsetWidth;
+            const characterWidth = character.offsetWidth;
+            const maxPosition = trackWidth - characterWidth;
+            
+            let newPosition = currentPosition;
+            
+            if (e.key === 'ArrowRight') {
+                newPosition = Math.min(currentPosition + 20, maxPosition);
+            } else if (e.key === 'ArrowLeft') {
+                newPosition = Math.max(currentPosition - 20, 0);
+            }
+            
+            if (newPosition !== currentPosition) {
+                character.style.left = `${newPosition}px`;
+            }
+        });
+
+        // ===== INISIALISASI =====
+        function init() {
+            // Buat partikel background
+            createParticles();
+            
+            // Sembunyikan kontrol audio sampai game dimulai
+            audioControl.style.display = 'none';
+            
+            // Atur volume audio
+            audioElements.bgm.volume = 0.5;
+            audioElements.click.volume = 0.3;
+            audioElements.levelup.volume = 0.4;
+            
+            console.log('Career Quest initialized!');
+        }
+
+        // ===== EFFECT CONFETTI =====
+        function createConfetti() {
+            const container = document.getElementById('particles-container');
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('particle');
+                
+                // Warna acak
+                const colors = ['#7dd3fc', '#66ffcc', '#ffd6a5', '#ffb4c6', '#ffffff'];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Bentuk acak (kotak atau lingkaran)
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '0';
+                }
+                
+                // Ukuran acak
+                const size = Math.random() * 10 + 5;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                
+                // Posisi acak di atas layar
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `-${size}px`;
+                
+                // Animasi jatuh dengan rotasi
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 1;
+                confetti.style.animation = `none`;
+                
+                // Terapkan animasi custom untuk confetti
+                setTimeout(() => {
+                    confetti.style.animation = `confetti-fall ${duration}s linear forwards`;
+                }, delay * 1000);
+                
+                container.appendChild(confetti);
+                
+                // Hapus confetti setelah selesai
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, (duration + delay) * 1000);
+            }
+            
+            // Tambahkan keyframes untuk animasi confetti
+            if (!document.getElementById('confetti-keyframes')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-keyframes';
+                style.textContent = `
+                    @keyframes confetti-fall {
+                        0% {
+                            transform: translateY(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Jalankan inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+
+    <!-- ===== KOMENTAR UNTUK PENGGUNA ===== -->
+    <!-- 
+        INSTRUKSI PENGGUNAAN:
+        1. Simpan file ini sebagai index.html
+        2. Letakkan file audio berikut di folder yang sama:
+           - bg-music.mp3 (musik background)
+           - sfx-click.mp3 (efek suara klik)
+           - sfx-levelup.mp3 (efek suara level up)
+        3. Buka file index.html di browser
+        4. Klik "Mulai Petualangan" untuk memulai game
+        5. Jika deploy ke GitHub Pages:
+           - Buat repository baru di GitHub
+           - Upload file index.html dan file audio ke repository
+           - Aktifkan GitHub Pages di settings (branch main / root)
+           - Akses game melalui URL yang diberikan GitHub
+
+        CATATAN:
+        - Jika file audio tidak tersedia, game tetap berjalan tanpa suara
+        - Game sudah dioptimalkan untuk desktop dan mobile
+        - Semua kode sudah termasuk dalam satu file HTML
+        - Fallback tersedia untuk browser yang tidak mendukung fitur tertentu
+    -->
+</body>
+</html>
